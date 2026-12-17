@@ -21,6 +21,7 @@ The first pass found, among other things:
 - **A positive control exists and is open.** `GSE347634` pooled MS patients with their healthy controls in the same Chromium well in 7 of 16 libraries of one batch, and kept them fully separate in the other batch. Same lab, same tissue, same chemistry, opposite designs: an A/B comparison of confounded versus unconfounded design inside a single study.
 - **Treatment is recorded nowhere.** Zero treatment fields across six sources, including CELLxGENE's entire schema over 2,308 datasets. MS disease-modifying therapies deplete B cells and change which cells cross the blood-brain barrier, so "MS versus control" is partly "on immunomodulators versus not" - and it is not auditable, because the field does not exist.
 - **The best-designed datasets tend to be the ones behind access walls**, in single-cell and in MRI alike.
+- **Some access walls are jurisdictional, not institutional.** The Cambridge half of Jacobs, Gasperi et al. 2025 is shareable, under its EGA policy, only with researchers "from countries that are covered by UK adequacy regulations", under a data transfer agreement that "will be non-negotiable". No affiliation overcomes that if the country is not on the list. The MSSEG agreement, separately, requires a professional email address and an institution to name, and grants the data for three years only — so a reuse published later rests on data its author was obliged to delete.
 
 ## House rules
 

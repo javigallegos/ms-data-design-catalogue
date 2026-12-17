@@ -12,8 +12,16 @@ echo "re-check started: $(date -Is)"
 echo
 
 # Hosts worth probing directly, as id<TAB>url
+#
+# HEAD first, because it is cheap. Some APIs answer HEAD with 4xx and GET with
+# 200 - the figshare API is one - so a 4xx is retried as a GET that reads only
+# the first bytes before hanging up. Without this the script reports a healthy
+# endpoint as broken, and a check that cries wolf is worse than no check.
 probe() {
   code=$(curl -sIL --max-time 30 -o /dev/null -w '%{http_code}' "$2" 2>/dev/null)
+  case "${code:-000}" in
+    40?) code=$(curl -sL --max-time 30 -r 0-0 -o /dev/null -w '%{http_code}' "$2" 2>/dev/null) ;;
+  esac
   case "${code:-000}" in
     200|30?) state="REACHABLE" ;;
     000)     state="UNREACHABLE  <-- gateway down" ;;
@@ -34,8 +42,13 @@ probe GSE204702   "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE204702"
 probe isbi2015    "https://smart-stats-tools.org/lesion-challenge"
 probe mslesseg    "https://api.figshare.com/v2/articles/27919209"
 probe 3d-mr-ms    "https://lit.fe.uni-lj.si/data/research/resources/3D-MR-MS/3D-MR-MS.pdf"
-probe msseg-2     "https://portal.fli-iam.irisa.fr/msseg-2/"
-probe shifts-ms   "https://zenodo.org/records/7051658"
+probe msseg-1     "https://portal.fli-iam.irisa.fr/msseg-challenge/english-msseg-data/"
+probe msseg-2     "https://portal.fli-iam.irisa.fr/msseg-2/data/"
+probe msseg-2-dua "https://portal.fli-iam.irisa.fr/files/2021/03/OFSEP_MRI_Data_Access_Agreement_MICCAI_2021.pdf"
+probe shifts-ms   "https://zenodo.org/api/records/7051658"
+probe insight-ms  "https://zenodo.org/api/records/8146426"
+probe jacobs-cam  "https://metadata.ega-archive.org/datasets/EGAD50000001023"
+probe jacobs-tum  "https://metadata.ega-archive.org/datasets/EGAD50000001173"
 probe cellxgene   "https://api.cellxgene.cziscience.com/curation/v1/datasets"
 echo
 echo "=== DOIs in the catalogue (302 = resolves) ==="
