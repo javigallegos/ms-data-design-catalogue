@@ -5,7 +5,9 @@ type: dataset
 authors:
   - given-names: Javier
     family-names: Gallegos
-    # orcid: "https://orcid.org/TODO - free to create at orcid.org, worth having"
+    # orcid: left out of v1.0.0 on purpose, not forgotten. Free to create at orcid.org
+    # and worth having for an unaffiliated author, since it is an identity the record
+    # carries that no institution grants or withdraws. Add it in a later version.
     # email: omitted on purpose. Adding it publishes it. Decide before release.
 abstract: >-
   A catalogue of public single-cell and MRI datasets of multiple sclerosis, with
