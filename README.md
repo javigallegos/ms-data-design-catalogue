@@ -1,5 +1,7 @@
 # MS Data Design Catalogue
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25362229.svg)](https://doi.org/10.5281/zenodo.25362229)
+
 **What public multiple sclerosis datasets exist, what their experimental design actually permits, and whether you can get them today.**
 
 A catalogue of public single-cell and MRI datasets of multiple sclerosis, with amyotrophic lateral sclerosis as a methodological comparator. It records three things that no existing resource records.
@@ -46,7 +48,11 @@ Corrections are the most valuable contribution, especially to an `access` field 
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff). Each release is archived on Zenodo with its own DOI.
+Cite the catalogue by its concept DOI, [`10.5281/zenodo.25362229`](https://doi.org/10.5281/zenodo.25362229), which always resolves to the newest version. Cite a specific version only when the claim depends on what the catalogue said on a given date — an `access` value, say, since those are the fields that decay. Version 1.0.0 is [`10.5281/zenodo.25362230`](https://doi.org/10.5281/zenodo.25362230).
+
+> Gallegos, Javier. *MS Data Design Catalogue*. Zenodo. doi:10.5281/zenodo.25362229
+
+Machine-readable metadata is in [`CITATION.cff`](CITATION.cff).
 
 ## License
 
