@@ -1,0 +1,23 @@
+{
+  "title": "MS Data Design Catalogue",
+  "description": "<p>A catalogue of public single-cell and MRI datasets of multiple sclerosis, with amyotrophic lateral sclerosis as a methodological comparator. For each dataset it records what the experimental design permits (measured confounding, real donor count, whether cases and controls share a sequencing library), the real access status with a verification date, and whether patient treatment is recorded in machine-readable metadata.</p><p>Every entry carries a verification date and reproducible evidence: the exact file, field or HTTP response it rests on.</p>",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "TODO: Surname, Javier"
+    }
+  ],
+  "keywords": [
+    "multiple sclerosis",
+    "amyotrophic lateral sclerosis",
+    "single-cell RNA-seq",
+    "magnetic resonance imaging",
+    "experimental design",
+    "batch effects",
+    "confounding",
+    "data availability",
+    "reproducibility"
+  ]
+}

@@ -1,0 +1,28 @@
+# Schema
+
+One row per dataset in [`catalog.tsv`](catalog.tsv), tab-separated, UTF-8, Unix line endings.
+
+| Field | Values | Notes |
+|---|---|---|
+| `id` | accession or short slug | GEO/EGA accession where one exists, otherwise a stable slug |
+| `name` | free text | Title or common name |
+| `modality` | `single-cell RNA`, `single-nucleus RNA`, `MRI`, ... | Add values as needed; keep them few |
+| `disease` | free text | Say explicitly what the comparison group is. "Controls" that are other patients must be named as such |
+| `tissue` | free text | |
+| `donors` | integer or range | **Real donors, not samples.** Where a paper's donor count differs from the files, the files win and the discrepancy goes in `notes` |
+| `size` | free text | Cells, nuclei, scans |
+| `multiplexed` | `yes (genotype, <tool>)`, `yes (antibody hashing)`, `no`, `unknown`, `n/a` | |
+| `cases_controls_same_library` | `YES - <detail>`, `NO - <why>`, `unknown`, `n/a` | **The decisive field.** Antibody hashing within one donor does not count: hashtags that separate brain regions of the same person leave the between-group comparison fully confounded |
+| `confounding_measured` | measured values with the variable pair, or `not measured` | Standardized Pearson contingency coefficient, `C = sqrt(chi2/(chi2+n))` normalized by `sqrt((k-1)/k)`, reported 0-100%, computed at the stated unit of analysis. State the unit: sample level and cell level give different numbers |
+| `records_treatment` | `no`, `yes - <where>`, `unknown` | Machine-readable metadata only. "In the paper text" is not the same as recorded, and is written out as such |
+| `access` | `open`, `open (<license>)`, `registration + <agreement>`, `restricted`, `CONTROLLED (<archive>)`, `DEAD - <what failed>` | |
+| `access_verified` | `YYYY-MM-DD` | **Mandatory.** The date the access claim was actually tested |
+| `evidence` | free text | The exact file, field, API or HTTP response. Where the source is a search result rather than a direct check, it must say `SECONDARY SOURCE, not verified at origin` |
+| `reference` | DOI, PubMed ID, accession, URL | A DOI must resolve before it goes in a manuscript |
+| `notes` | free text | Including, where relevant, that a design is appropriate for the paper's own purpose and only a problem on reuse |
+
+## Conventions
+
+- **Negative findings are entries too.** A dead gateway, a controlled-access wall or an absent treatment field is information, and omitting it is what makes catalogues misleading.
+- **A dataset is never called bad.** The question is always whether a *specific claim* survives its design.
+- **Numbers carry their unit of analysis.** `100.0%` at sample level over 134 sequencing runs is not the same statement as `100.0%` at cell level.

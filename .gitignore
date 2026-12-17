@@ -1,0 +1,19 @@
+# nothing downloaded belongs in this repository
+*.h5ad
+*.h5mu
+*.rds
+*.mtx
+*.mtx.gz
+*.zip
+*.tar
+*.nii
+*.nii.gz
+data/
+datos/
+
+# scratch
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,62 @@
+# MS Data Design Catalogue
+
+**What public multiple sclerosis datasets exist, what their experimental design actually permits, and whether you can get them today.**
+
+A catalogue of public single-cell and MRI datasets of multiple sclerosis, with amyotrophic lateral sclerosis as a methodological comparator. It records three things that no existing resource records.
+
+| Column | What it answers | Why it is missing elsewhere |
+|---|---|---|
+| **What the design permits** | Measured confounding, real donor count, whether cases and controls share a sequencing library | Repositories store the data; they do not evaluate it |
+| **Real access, with a date** | What the server answers today, not what the paper says | Nobody records that a gateway went down. The ISBI 2015 one is down |
+| **Whether treatment is recorded** | Yes or no, in machine-readable metadata | The dominant metadata standard has no field for it |
+
+The data is in [`catalog.tsv`](catalog.tsv), which GitHub renders as a sortable table. Field definitions are in [`SCHEMA.md`](SCHEMA.md).
+
+## Why this exists
+
+If disease labels are perfectly confounded with batch, donor and library preparation, no statistical method recovers biological signal from that dataset. Hicks et al. (2018, `doi:10.1093/biostatistics/kxx053`) showed this for a handful of studies. This catalogue measures it, per dataset, across what is publicly available in one disease.
+
+The first pass found, among other things:
+
+- **A positive control exists and is open.** `GSE347634` pooled MS patients with their healthy controls in the same Chromium well in 7 of 16 libraries of one batch, and kept them fully separate in the other batch. Same lab, same tissue, same chemistry, opposite designs: an A/B comparison of confounded versus unconfounded design inside a single study.
+- **Treatment is recorded nowhere.** Zero treatment fields across six sources, including CELLxGENE's entire schema over 2,308 datasets. MS disease-modifying therapies deplete B cells and change which cells cross the blood-brain barrier, so "MS versus control" is partly "on immunomodulators versus not" - and it is not auditable, because the field does not exist.
+- **The best-designed datasets tend to be the ones behind access walls**, in single-cell and in MRI alike.
+
+## House rules
+
+These are what make a catalogue worth more than a list. They are not negotiable.
+
+1. **Every entry carries a verification date.** No date, no entry. A catalogue without dates rots, and people trust dead entries.
+2. **Every entry carries reproducible evidence**: the exact file, the exact field, the exact command. A reader redoes the check and the author's name stops mattering.
+3. **"Not found", never "does not exist."** A negative search is not evidence of absence. Entries say what was searched, how, and on what date.
+4. **What the original paper intended is kept distinct from what reuse intends.** A dataset can be excellent for its stated purpose and still be unable to support a claim someone else makes with it. Tuddenham et al. 2024 is the worked example: a microglia heterogeneity resource, not a case-control study.
+
+## Verifying this yourself
+
+Access status decays. [`verification/check_access.sh`](verification/check_access.sh) re-checks every URL in the catalogue and reports what changed. Run it before trusting any `access` value older than a few months.
+
+## Scope
+
+First version: public single-cell and MRI datasets of multiple sclerosis, plus ALS as a comparator. Target 30-60 entries. Deliberately not "all MS data", which never ends.
+
+## Contributing
+
+Corrections are the most valuable contribution, especially to an `access` field or a `confounding_measured` value. Open an issue with the evidence - the file, the field, the command - and the date you checked.
+
+## Citation
+
+See [`CITATION.cff`](CITATION.cff). Each release is archived on Zenodo with its own DOI.
+
+## License
+
+[CC BY 4.0](LICENSE). The catalogue describes other people's datasets; each dataset keeps its own license, recorded per entry.
+
+---
+
+## En español
+
+Catálogo de conjuntos públicos de datos de esclerosis múltiple, con ELA como comparador metodológico. Registra tres cosas que ningún recurso existente registra: **qué permite el diseño experimental** de cada conjunto, **cuál es su acceso real verificado con fecha**, y **si registra el tratamiento** del paciente en metadatos legibles por máquina.
+
+El contenido del catálogo está en inglés porque su público es la comunidad internacional de investigación en EM. El documento de diseño del proyecto, del que este catálogo es el entregable, está en español.
+
+Las cuatro reglas de la casa, que son lo que hace que esto valga más que una lista: **fecha de verificación obligatoria** en cada entrada; **evidencia reproducible** en cada entrada, con el archivo, el campo y el comando exactos; **"no encontramos", nunca "no existe"**; y **distinguir lo que el artículo original pretendía de lo que pretende quien lo reutiliza**.

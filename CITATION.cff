@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: MS Data Design Catalogue
+message: If you use this catalogue, please cite it.
+type: dataset
+authors:
+  - given-names: Javier
+    family-names: "TODO - add surname before first release"
+    # orcid: "https://orcid.org/TODO - free to create at orcid.org, worth having"
+    # email: omitted on purpose. Adding it publishes it. Decide before release.
+abstract: >-
+  A catalogue of public single-cell and MRI datasets of multiple sclerosis, with
+  amyotrophic lateral sclerosis as a methodological comparator, recording for each
+  dataset what its experimental design permits, its real access status with a
+  verification date, and whether patient treatment is recorded in machine-readable
+  metadata.
+keywords:
+  - multiple sclerosis
+  - amyotrophic lateral sclerosis
+  - single-cell RNA-seq
+  - magnetic resonance imaging
+  - experimental design
+  - batch effects
+  - confounding
+  - data availability
+  - reproducibility
+license: CC-BY-4.0
+# repository-code: "https://github.com/TODO/TODO"
+# doi: "10.5281/zenodo.TODO - filled in after the first Zenodo release"
