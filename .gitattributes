@@ -1,0 +1,12 @@
+# Line endings are part of the data format here, not a preference.
+#
+# SCHEMA.md specifies catalog.tsv as Unix line endings, and check_access.sh is
+# run with bash. A checkout that converts either to CRLF produces a catalogue
+# that parsers read with a stray \r at the end of every last field, and a
+# verification script that fails with "bad interpreter". Both happen silently
+# on Windows, where core.autocrlf defaults to true.
+*.tsv   text eol=lf
+*.sh    text eol=lf
+*.md    text eol=lf
+*.json  text eol=lf
+*.cff   text eol=lf
