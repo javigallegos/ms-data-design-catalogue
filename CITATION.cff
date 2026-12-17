@@ -8,7 +8,8 @@ authors:
     # orcid: left out of v1.0.0 on purpose, not forgotten. Free to create at orcid.org
     # and worth having for an unaffiliated author, since it is an identity the record
     # carries that no institution grants or withdraws. Add it in a later version.
-    # email: omitted on purpose. Adding it publishes it. Decide before release.
+    # email: omitted, decided at v1.0.0. The repository takes contact through issues,
+    # and an address in a public file gets harvested. Reversible in one direction only.
 abstract: >-
   A catalogue of public single-cell and MRI datasets of multiple sclerosis, with
   amyotrophic lateral sclerosis as a methodological comparator, recording for each
