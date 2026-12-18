@@ -49,7 +49,7 @@ Corrections are the most valuable contribution, especially to an `access` field 
 
 ## Citation
 
-Cite the catalogue by its concept DOI, [`10.5281/zenodo.25362229`](https://doi.org/10.5281/zenodo.25362229), which always resolves to the newest version. Cite a specific version only when the claim depends on what the catalogue said on a given date — an `access` value, say, since those are the fields that decay. Version 1.0.0 is [`10.5281/zenodo.25362230`](https://doi.org/10.5281/zenodo.25362230).
+Cite the catalogue by its concept DOI, [`10.5281/zenodo.25362229`](https://doi.org/10.5281/zenodo.25362229), which always resolves to the newest version. Cite a specific version only when the claim depends on what the catalogue said on a given date — an `access` value, say, since those are the fields that decay. Version 1.1.0, the current one, is [`10.5281/zenodo.25365159`](https://doi.org/10.5281/zenodo.25365159); version 1.0.0 is [`10.5281/zenodo.25362230`](https://doi.org/10.5281/zenodo.25362230). Both were checked on 2026-12-18 by resolving them and confirming that adjacent fabricated DOIs on the same prefix return 404, so a successful resolution carries information.
 
 > Gallegos, Javier. *MS Data Design Catalogue*. Zenodo. doi:10.5281/zenodo.25362229
 
