@@ -25,4 +25,4 @@ One row per dataset in [`catalog.tsv`](catalog.tsv), tab-separated, UTF-8, Unix 
 
 - **Negative findings are entries too.** A dead gateway, a controlled-access wall or an absent treatment field is information, and omitting it is what makes catalogues misleading.
 - **A dataset is never called bad.** The question is always whether a *specific claim* survives its design.
-- **Numbers carry their unit of analysis.** `100.0%` at sample level over 134 sequencing runs is not the same statement as `100.0%` at cell level.
+- **Numbers carry their unit of analysis.** `100.0%` at sample level over 134 sequencing runs is not the same statement as `100.0%` at cell level. "Sample" is rarely one thing: a study can have vials, patient-timepoints and individuals all at once, and `GSE347634` has 52, 42 and 36 of them respectively. A diagnosis belongs to a person, so a diagnosis-versus-batch figure counted per vial counts some people more than once and reports a larger `n` than the design earned. Where the levels differ, say which one the number is at, and prefer the individual.
