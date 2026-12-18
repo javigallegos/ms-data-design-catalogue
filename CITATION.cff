@@ -28,5 +28,11 @@ keywords:
   - reproducibility
 license: CC-BY-4.0
 repository-code: "https://github.com/javigallegos/ms-data-design-catalogue"
-# Concept DOI: always resolves to the newest version. Version 1.0.0 is 10.5281/zenodo.25362230.
+version: 1.1.0
+date-released: "2026-12-17"
+# Concept DOI: always resolves to the newest version.
+#   v1.0.0 = 10.5281/zenodo.25362230
+#   v1.1.0 = minted when the GitHub release is published; add it here afterwards.
+# Zenodo does not read this file - it reads .zenodo.json - so a version bump here
+# is for humans and for GitHub's citation widget, and must be made in both places.
 doi: "10.5281/zenodo.25362229"
