@@ -1,10 +1,10 @@
 {
   "title": "MS Data Design Catalogue",
-  "description": "<p>A catalogue of public single-cell and MRI datasets of multiple sclerosis, with amyotrophic lateral sclerosis as a methodological comparator. For each dataset it records what the experimental design permits (measured confounding, real donor count, whether cases and controls share a sequencing library), the real access status with a verification date, and whether patient treatment is recorded in machine-readable metadata.</p><p>Every entry carries a verification date and reproducible evidence: the exact file, field or HTTP response it rests on.</p>",
+  "description": "<p>A catalogue of public single-cell and MRI datasets of multiple sclerosis, with amyotrophic lateral sclerosis as a methodological comparator. For each dataset it records what the experimental design permits (measured confounding, real donor count, whether cases and controls share a sequencing library), where the data actually is (accession or download URL, in a dedicated source column), the real access status with a verification date, and whether patient treatment is recorded in machine-readable metadata.</p><p>Every entry carries a verification date and reproducible evidence: the exact file, field or HTTP response it rests on.</p>",
   "upload_type": "dataset",
   "access_right": "open",
   "license": "cc-by-4.0",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "creators": [
     {
       "name": "Gallegos, Javier"
