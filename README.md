@@ -47,6 +47,15 @@ First version: public single-cell and MRI datasets of multiple sclerosis, plus A
 
 **Known gap, named rather than hidden:** Macnair et al. 2025 (`doi:10.1016/j.neuron.2024.11.016`), 632,000 nuclei from 156 brain samples of 55 MS and 30 control donors, is the largest MS white-matter snRNA-seq study and is **not yet an entry**. It is absent because it has not been audited to the standard the other entries meet, not because it was judged out of scope. An entry asserting a confounding figure we had not measured ourselves would be worse than the gap.
 
+## Limitations
+
+Stated here so that what this catalogue does not do is read as a boundary, not discovered as a flaw.
+
+- **What was not deposited is recorded as missing, not requested.** The catalogue does not contact authors and does not wait for them. When a figure would need a file that was never deposited — the genotype-demultiplexing table of `GSE347634` is the example — the entry says so and says what the absence prevents. If the file appears later, an issue is the way in.
+- **It audits metadata, not expression.** Every figure comes from the sample sheet: donor, library, batch, age, sex, diagnosis. That measures whether a design can separate disease from how the samples were processed. It does not test whether any published result was changed by that confounding: a confounded design is a reason to doubt a contrast, not proof that one is wrong.
+- **No external review.** Entries are not peer-reviewed. What stands in for review is house rule 2: every figure carries the file, the field and the command that reproduce it, so checking it does not require trusting the author.
+- **One maintainer, in spare time.** The catalogue grows when an entry has been audited, not on a schedule. Issues are checked periodically and answered as soon as possible, without a fixed deadline.
+
 ## Contributing
 
 Corrections are the most valuable contribution, especially to an `access` field or a `confounding_measured` value. Open an issue with the evidence - the file, the field, the command - and the date you checked.
@@ -72,3 +81,5 @@ Catálogo de conjuntos públicos de datos de esclerosis múltiple, con ELA como 
 El contenido del catálogo está en inglés porque su público es la comunidad internacional de investigación en EM. El documento de diseño del proyecto, del que este catálogo es el entregable, está en español.
 
 Las cuatro reglas de la casa, que son lo que hace que esto valga más que una lista: **fecha de verificación obligatoria** en cada entrada; **evidencia reproducible** en cada entrada, con el archivo, el campo y el comando exactos; **"no encontramos", nunca "no existe"**; y **distinguir lo que el artículo original pretendía de lo que pretende quien lo reutiliza**.
+
+Sus límites están declarados en la sección *Limitations*: no se contacta a los autores ni se espera por ellos, se auditan metadatos y no expresión, no hay revisión externa, y lo mantiene una persona en su tiempo libre.
