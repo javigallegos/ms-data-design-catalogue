@@ -47,6 +47,10 @@ First version: public single-cell and MRI datasets of multiple sclerosis, plus A
 
 **Known gap, named rather than hidden:** Macnair et al. 2025 (`doi:10.1016/j.neuron.2024.11.016`), 632,000 nuclei from 156 brain samples of 55 MS and 30 control donors, is the largest MS white-matter snRNA-seq study and is **not yet an entry**. It is absent because it has not been audited to the standard the other entries meet, not because it was judged out of scope. An entry asserting a confounding figure we had not measured ourselves would be worse than the gap.
 
+## How this is made
+
+The maintainer works with Claude (Anthropic) as an AI copilot. The audit code, the measurements and most of the text in this repository were produced with it, under the maintainer's direction and checks, and every commit records it as co-author.
+
 ## Limitations
 
 Stated here so that what this catalogue does not do is read as a boundary, not discovered as a flaw.
@@ -82,4 +86,4 @@ El contenido del catálogo está en inglés porque su público es la comunidad i
 
 Las cuatro reglas de la casa, que son lo que hace que esto valga más que una lista: **fecha de verificación obligatoria** en cada entrada; **evidencia reproducible** en cada entrada, con el archivo, el campo y el comando exactos; **"no encontramos", nunca "no existe"**; y **distinguir lo que el artículo original pretendía de lo que pretende quien lo reutiliza**.
 
-Sus límites están declarados en la sección *Limitations*: no se contacta a los autores ni se espera por ellos, se auditan metadatos y no expresión, no hay revisión externa, y lo mantiene una persona en su tiempo libre.
+Sus límites están declarados en la sección *Limitations*: no se contacta a los autores ni se espera por ellos, se auditan metadatos y no expresión, no hay revisión externa, y lo mantiene una persona en su tiempo libre. El trabajo se hace con Claude (Anthropic) como copiloto de IA, y cada commit lo registra como coautor.
