@@ -30,12 +30,13 @@ license: CC-BY-4.0
 repository-code: "https://github.com/javigallegos/ms-data-design-catalogue"
 version: 1.3.0
 date-released: "2026-12-22"
-# Concept DOI: always resolves to the newest version. Verified 2026-12-18: it
-# redirects to the v1.2.0 record, so following redirects is required - without
+# Concept DOI: always resolves to the newest version. Verified 2026-12-22: it
+# redirects to the v1.3.0 record, so following redirects is required - without
 # -L the API returns a bare 302 and no metadata.
 #   v1.0.0 = 10.5281/zenodo.25362230
 #   v1.1.0 = 10.5281/zenodo.25365159
 #   v1.2.0 = 10.5281/zenodo.25402953
+#   v1.3.0 = 10.5281/zenodo.25539934
 # Zenodo does not read this file - it reads .zenodo.json - so a version bump here
 # is for humans and for GitHub's citation widget, and must be made in both places.
 doi: "10.5281/zenodo.25362229"
