@@ -49,17 +49,19 @@ probe shifts-ms   "https://zenodo.org/api/records/7051658"
 probe insight-ms  "https://zenodo.org/api/records/8146426"
 probe jacobs-cam  "https://metadata.ega-archive.org/datasets/EGAD50000001023"
 probe jacobs-tum  "https://metadata.ega-archive.org/datasets/EGAD50000001173"
+probe macnair2025 "https://zenodo.org/records/8338963/files/ms_lesions_snRNAseq_col_data_2023-09-12.txt.gz"
+probe macnair-ega "https://metadata.ega-archive.org/datasets/EGAD00001009169"
 probe cellxgene   "https://api.cellxgene.cziscience.com/curation/v1/datasets"
 echo
 echo "=== DOIs in the catalogue (302 = resolves) ==="
-grep -oE '10\.[0-9]{4,9}/[^[:space:];]+' "$CAT" | tr -d ',' | sort -u | while read -r d; do
+grep -oE '10\.[0-9]{4,9}/[^[:space:];]+' "$CAT" | tr -d ',' | sed 's/)$//' | sort -u | while read -r d; do
   code=$(curl -sI --max-time 25 -o /dev/null -w '%{http_code}' "https://doi.org/$d" 2>/dev/null)
   printf '  HTTP %-4s %s\n' "${code:-ERR}" "$d"
 done
 echo
 echo "=== entries whose access_verified is older than 180 days ==="
 cutoff=$(date -d '180 days ago' +%Y-%m-%d 2>/dev/null || date -v-180d +%Y-%m-%d)
-awk -F'\t' -v c="$cutoff" 'NR>1 && $13 != "" && $13 < c {printf "  %-18s verified %s  (%s)\n", $1, $13, $12}' "$CAT"
+awk -F'\t' -v c="$cutoff" 'NR>1 && $14 != "" && $14 < c {printf "  %-18s verified %s  (%s)\n", $1, $14, $13}' "$CAT"
 echo
 echo "re-check finished: $(date -Is)"
 echo "Update catalog.tsv for anything that changed, and move its access_verified date."
